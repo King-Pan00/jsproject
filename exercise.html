@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="media.css">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+      <!--Nav section -->
+      <nav id="nav">
+        <div class="container">
+
+          <div class="navbar-brand">
+             <a href="index.html">Fashion up</a>
+
+             <ul class="mobile-navbar-icon">
+            </li>
+            <li class="icon-item"><a href=""><i class="fa-solid fa-user"></i></a></li>
+            <li class="icon-item"><a href=""><i class="fa-solid fa-heart"></i></a></li>
+            <li class="icon-item"><a href=""><i class="fa-solid fa-cart-shopping"></i></a></li>
+          </ul>
+            <span id="little-icon"> <i class="fa-solid fa-bars" style="color: white;"></i></span>
+          </div>
+
+          <ul class="navbar-menu" id="navbar-menu">
+              <li><a href="">Home</a></li>
+              <li><a href="#collection">Collection</a></li>
+              <li><a href="">Product</a></li>
+              <li><a href="">Blog</a></li>
+          </ul>
+
+          <ul class="navbar-icon">
+            <li class="search-btn">
+                <input type="text" name="" id="input_search" placeholder="search">
+                <button><i class="fa-solid fa-magnifying-glass"></i></button>
+            </li>
+            <li class="icon-item"><a href=""><i class="fa-solid fa-user"></i></a></li>
+            <li class="icon-item"><a href=""><i class="fa-solid fa-heart"></i></a></li>
+            <li class="icon-item"><a href=""><i class="fa-solid fa-cart-shopping"></i></a></li>
+          </ul>
+        </div>
+      </nav>
+
+
+
+      <!-- product datial -->
+      <section id="product-detail">
+         <div class="container">
+            <div class="imge">
+               <img  class="img-main" src="mohamadreza-khashay-xwMYVKN14Ok-unsplash.jpg" alt="" id="main-img">
+               <div class="sub-img">
+                     <img src="dane-wetton-Tl80dkNQE5A-unsplash.jpg" alt="" class="subp-img">
+                     <img src="alireza-dolati-OVS3rqXq9gg-unsplash.jpg" alt="" class="subp-img">
+                     <img src="ayo-ogunseinde-UqT55tGBqzI-unsplash.jpg" alt="" class="subp-img">
+                     <img src="mohamadreza-khashay-xwMYVKN14Ok-unsplash.jpg" alt="" class="subp-img">
+               </div>
+            </div>
+
+             <div class="content-4">
+
+                <div class="price">
+                  <h2>Cloth One</h2>
+                  <h4>54$</h4>
+                </div>
+                <div>
+                <h3 class="description">description</h3>
+                <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ducimus excepturi,
+                   rerum earum voluptates aliquid autem inventore velit sunt nisi q
+                  uo ipsa sint ratione nobis quia quaerat nihil laudantium maiores corporis.
+                Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ducimus excepturi,
+                   rerum earum voluptates aliquid autem inventore velit sunt nisi q
+                  uo ipsa sint ratione nobis quia qu</p>
+                </div>
+
+                <div>
+                 <form>
+                  <input type="number" id="number">
+                  <select name="" id="size">
+                    <option value="">Select Size</option>
+                    <option value="">Large</option>
+                    <option value="">Medium</option>
+                    <option value="">Small</option>
+                  </select>
+                 </form>
+                 <button class="card-btn">Add Card</button>
+
+              </div>
+
+         </div>
+         
+      </section>
+
+
+
+        <!--footer-->
+      <footer id="footer">
+        <div class="container">
+          <ul class="about">
+            <li>Abut us</li>
+              <li>Lorem ipsum dolor sit amet consectetur
+                 adipisicing elit. Magnam, sed
+                 Lorem ipsum dolor sit amet consectetur
+                 adipisicing elit. Magnam, sed!</li>  
+                <div class="payment">
+                      <li><img src="download (11).jpg" alt=""></li>
+                <li><img src="download (12).jpg" alt=""></li>
+                <li><img src="download (13).jpg" alt=""></li>
+                <li><img src="download (14).jpg" alt=""></li>
+                </div>
+          </ul>
+
+          <ul class="cotact-link">
+             <li><h4>useful link</h4></li>
+            <li>Home</li>
+            <li>Product</li>
+            <li>Collection</li>
+            <li>Blog</li>   
+          </ul>
+
+          <ul  class="gmail">
+            <li>Contact infos</li>
+            <li>fashionup@gmail.com</li>
+            <li>0938388383</li>
+            <div class="social-icon">
+                  <li><i class="fa-brands fa-facebook"></i></li>
+            <li><i class="fa-brands fa-linkedin"></i></li>
+            <li><i class="fa-brands fa-youtube"></i></li>
+            <li><i class="fa-brands fa-tiktok"></i></li>
+            </div>
+              
+          </ul>
+        </div>
+      </footer>
+
+      <script src="index.js"></script>
+
+      <script>
+       let main_img = document.getElementById('main-img');
+let sub_img = document.getElementsByClassName('subp-img');
+
+for (let sub_imgs of sub_img) {
+
+  sub_imgs.onclick = function () {
+    console.log(this.getAttribute('src'));
+    main_img.setAttribute('src', this.getAttribute('src'));
+  }
+
+}
+      </script>
+</body>
+</html>

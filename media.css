@@ -1,0 +1,123 @@
+/* สำหรับหน้าจอ Tablet (ขนาดต่ำกว่า 992px) */
+@media (max-width: 992px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 0 10px;
+    }
+
+    #collection .container {
+        grid-template-columns: 1fr;
+    }
+    
+    #collection .left img {
+        height: 350px;
+    }
+
+    .card-main {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* ยุบคอลัมน์ฟุตเตอร์ลงเหลือ 2 แถวบนแท็บเล็ต */
+    #footer .container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+}
+
+/* สำหรับหน้าจอมือถือทั่วไป (ขนาดต่ำกว่า 768px) */
+@media (max-width: 768px) {
+
+    .mobile-navbar-icon {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    .navbar-brand {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+
+    #nav .container {
+        position: relative;
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    #little-icon {
+        display: block;
+        font-size: 24px;
+        cursor: pointer;
+    }
+
+    .navbar-icon {
+        display: none;
+    }
+
+    .navbar-menu {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        margin-top: 15px;
+        padding: 0;
+    }
+
+    .navbar-menu.active {
+        display: flex;
+    }
+
+    .navbar-menu li {
+        list-style: none;
+        width: 100%;
+    }
+
+    .navbar-menu li a {
+        display: block;
+        width: 100%;
+        padding: 0px 20px;
+        text-decoration: none;
+        color: white;
+        transition: 0.3s;
+        box-sizing: border-box;
+    }
+
+    .navbar-menu li a:hover {
+        background-color: red;
+    }
+}
+
+/* สำหรับมือถือจอเล็กมาก (ขนาดต่ำกว่า 480px) */
+@media (max-width: 480px) {
+
+   
+    #slider .container img {
+        height: 220px;
+    }
+    
+    #slider button {
+        font-size: 14px;
+        padding: 3px 10px;
+    }
+    
+    .cards {
+        grid-template-columns: 1fr;
+        max-width: 320px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    .cards img {
+        height: 280px;
+    }
+
+  #footer {
+    min-height: 115vh;
+    
+}
+
+#footer .container {
+   
+}
+}

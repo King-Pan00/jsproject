@@ -1,0 +1,621 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;    
+}
+
+body {
+    min-height: 100vh;
+    font-family: sans-serif;
+    
+}
+
+/********** Navigation **********/
+#nav {
+    min-height: 60px;
+    font-size: 18px;
+    background-color: rgb(28, 12, 201);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+#nav.bg {
+    background-color: rgb(122, 122, 15);
+}   
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar-brand a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+}
+
+#little-icon {
+    display: none;
+    cursor: pointer;
+}
+
+.mobile-navbar-icon {
+    display: none;
+}
+
+#nav .container {
+     width: 100%;
+     max-width: 1100px;
+     margin: auto;
+     padding: 0 20px;
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     min-height: 60px;
+}
+
+.navbar-menu {
+    display: flex;
+    list-style-type: none;
+    align-items: center;
+    gap: 20px;
+}
+
+.navbar-icon {
+    list-style-type: none;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    font-size: 20px;
+}
+
+.navbar-icon a, .navbar-menu a {
+    text-decoration: none;
+    color: white;
+    transition: opacity 0.2s;
+}
+
+.navbar-icon a:hover, .navbar-menu a:hover {
+    opacity: 0.8;
+}
+
+.search-btn {
+    display: flex;
+    align-items: center;
+}
+
+.search-btn input {
+    width: 120px; 
+    padding: 5px;
+    border-top-left-radius: 5px; 
+    border-bottom-left-radius: 5px; 
+    border: 1px solid #ccc;
+    outline: none;
+}
+
+.search-btn button {
+    padding: 6px 10px;
+    background: #eee;
+    border: 1px solid #ccc;
+    border-left: none;
+    border-top-right-radius: 5px; 
+    border-bottom-right-radius: 5px;
+    cursor: pointer;
+}
+
+/********** Slider **********/
+#slider {
+    margin-top: 60px;
+    width: 100%;
+}
+
+#slider .container {
+    position: relative;
+    width: 100%;
+}
+
+ #slider .container img {
+    display: none;
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+}
+#slider .container img.active {
+    display: block;
+}
+
+#slider .next,
+#slider .prev {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+}
+
+#slider .next { right: 20px; }
+#slider .prev { left: 20px; }
+
+#slider button {
+    padding: 5px 15px;
+    font-size: 16px;
+    background-color: yellow;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/********** New Arrivals & Popular Products **********/
+#new-arrivele, #popular-products {
+    padding: 50px 20px;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.filterable-btn {
+    display: flex;
+    margin: 20px 0;
+    justify-content: center;
+    gap: 10px;
+}
+
+.filterable-btn button {
+    padding: 8px 20px;
+    border: none;
+    color: rgb(2, 7, 27);
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 18px;
+}
+
+
+.filterable-btn .active {
+    background-color: rgb(221, 65, 71);
+}
+.letter {
+    margin-top: 10px;
+    color: #666;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 1100px;
+    margin: 40px auto 0 auto;
+    gap: 20px;
+}
+
+.card {
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    position: relative;
+    transition: 0.2s ease;
+    width: 100%;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    display: block;
+}
+
+.conten {
+    padding: 15px;
+}
+
+.rating {
+    color: gold;
+    margin: 10px 0;
+}
+
+.action {
+    position: absolute;
+    top: 20px;
+    right: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s ease;
+    transform: translateX(10px);
+}
+
+.card:hover .action {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+.action span {
+    width: 35px;
+    height: 35px;
+    background-color: rgb(97, 134, 209);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/********** Collection Section **********/
+#collection {
+    padding: 50px 20px;
+}
+
+#collection .container {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+#collection .left {
+    position: relative;
+}
+
+#collection .left img {
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+#collection .right {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#collection .right .box {
+    position: relative;
+}
+
+#collection .right img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.content, .content-2, .content-3 {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+/********** Blog Section **********/
+#blog {
+    padding: 50px 20px;
+}
+
+.card-main {
+    max-width: 1100px;
+    margin: 30px auto 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.blog {
+    background: #f9f9f9;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.blog-main img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+
+.blog .content {
+    position: relative;
+    background: transparent;
+    color: #333;
+    padding: 15px;
+}
+
+/********** Newsletter **********/
+#new-letter {
+    padding: 60px 20px;
+    background: #f4f4f4;
+}
+
+#new-letter .container {
+    max-width: 600px;
+    margin: auto;
+}
+
+.from {
+    margin-top: 25px;
+    display: flex;
+    width: 100%;
+}
+
+.from input {
+    padding: 15px;
+    flex: 1;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    background-color: #fff;
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+    outline: none;
+}
+
+.from button {
+    padding: 15px 25px;
+    font-size: 16px;
+    background-color: rgb(194, 194, 127);
+    border: 1px solid #ccc;
+    border-left: none;
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+    cursor: pointer;
+}
+
+/********** FOOTER **********/
+#footer {
+    padding: 60px 20px;
+    background-color: rgb(53, 92, 14);
+    color: white;
+    width: 100%;
+}
+
+#footer .container {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
+
+#footer a { 
+    color: white; 
+    text-decoration: none; 
+}
+
+#footer ul { 
+    list-style-type: none; 
+    padding: 0;
+    margin: 0;
+}
+
+#footer h4, #footer li:first-child { 
+    font-weight: bold; 
+    margin-bottom: 15px; 
+    font-size: 18px;
+}
+
+#footer li { 
+    margin-bottom: 12px; 
+    line-height: 1.6;
+    color: white !important; /* บังคับตัวหนังสือเป็นสีขาว ไม่ให้โดนสีดำทับ */
+}
+
+.about {
+    width: 100% !important; /* ยกเลิกการล็อกความกว้าง 230px ที่ทำให้หน้าจอเบี้ยว */
+}
+
+.payment {
+    display: flex;
+    margin-top: 15px;
+    gap: 10px;
+}
+
+.payment img {
+    width: 45px;
+    height: 28px;
+    object-fit: contain;
+    background: white;
+    padding: 2px;
+    border-radius: 4px;
+}
+
+.social-icon {
+    display: flex;
+    gap: 15px;
+    font-size: 20px;
+    margin-top: 15px;
+}
+
+.fa-xmark {
+    color: white;
+}
+
+.fa-bars {
+    color: white;
+}
+
+/********** Product Detail Base Layout (Desktop) **********/
+#product-detail {
+    padding: 120px 20px 80px 20px; /* เว้นระยะด้านบนเผื่อ Navbar และระยะด้านล่าง */
+    background-color: #f9f9f9; /* สีพื้นหลังอ่อนๆ ให้ตัวสินค้าเด่นขึ้น */
+    width: 100%;
+}
+
+#product-detail .container {
+    display: flex;
+    max-width: 1100px;
+    margin: auto;
+    gap: 50px; /* เว้นระยะห่างตรงกลางระหว่างรูปภาพและข้อมูล */
+    align-items: flex-start;
+}
+
+/* --- ฝั่งรูปภาพ (ซ้าย) --- */
+#product-detail .imge {
+    flex: 1; /* แบ่งพื้นที่ฝั่งซ้าย 50% */
+    width: 100%;
+}
+
+#product-detail .img-main {
+    width: 100%;
+    height: 480px;
+    object-fit: cover; /* สเกลรูปไม่ให้เบี้ยว */
+    border-radius: 4px;
+    display: block;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+/* แกลเลอรีรูปภาพย่อย */
+#product-detail .sub-img {
+    display: flex;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+#product-detail .sub-img img {
+    width: calc(25% - 9px); /* เฉลี่ย 4 รูปให้พอดี 1 แถว */
+    height: 90px;
+    object-fit: cover;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+#product-detail .sub-img img:hover {
+    opacity: 0.8;
+}
+
+/* --- ฝั่งข้อมูลสินค้า (ขวา) --- */
+#product-detail .content-4 {
+    flex: 1; /* แบ่งพื้นที่ฝั่งขวา 50% */
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 25px; /* เว้นระยะช่องไฟระหว่างบล็อกข้อความให้ดูโล่งสบายตา */
+}
+
+/* ชื่อสินค้าและราคา */
+#product-detail .price {
+    display: flex;
+    justify-content: space-between; /* ชื่ออยู่ซ้าย ราคาอยู่ขวาสุดตามภาพ */
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 15px;
+}
+
+#product-detail .price h2 {
+    font-size: 26px;
+    color: #333;
+    font-weight: 600;
+}
+
+#product-detail .price h4 {
+    font-size: 24px;
+    color: #333;
+    font-weight: bold;
+}
+
+/* รายละเอียดสินค้า */
+#product-detail .description {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    text-transform: capitalize;
+    margin-bottom: 10px;
+}
+
+#product-detail p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #555;
+    text-align: justify; /* จัดตัวหนังสือให้ระเบียบตึงซ้ายขวาตามภาพสกรีนช็อต */
+}
+
+/* ฟอร์มเลือกจำนวน และ Size */
+#product-detail form {
+    display: flex;
+    gap: 15px;
+    width: 100%;
+}
+
+#product-detail #number {
+    width: 80px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 15px;
+    outline: none;
+    text-align: center;
+}
+
+#product-detail #size {
+    flex: 1; /* ตัวเลือกไซส์ยืดพื้นที่ส่วนที่เหลือ */
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 15px;
+    color: #555;
+    outline: none;
+    cursor: pointer;
+    background-color: white;
+}
+
+/* ปุ่ม Add To Cart (สีส้มอิฐตามภาพสกรีนช็อตของคุณ) */
+#product-detail .card-btn {
+    width: 50%;
+    padding: 14px;
+    background-color: #d35400; /* สีส้มอิฐตรงตามต้นฉบับ */
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+#product-detail .card-btn:hover {
+    background-color: #b33900; /* เข้มขึ้นเล็กน้อยเวลาเมาส์ชี้ */
+}
+
+
+#gototop {
+    background-color: yellow;
+    color: white;
+    display: block;
+    width: 40px;
+    height: 45px;
+    position: fixed;
+    bottom: 10px;
+    right: 0;
+    border-radius: 4px;
+}
+.fa-arrow-up {
+    font-size: 25px;
+    display: flex;
+    text-align: center;
+    padding-left: 10px;
+
+    padding-top: 10px;
+}
