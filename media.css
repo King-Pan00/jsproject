@@ -1,123 +1,368 @@
-/* สำหรับหน้าจอ Tablet (ขนาดต่ำกว่า 992px) */
-@media (max-width: 992px) {
-    .cards {
-        grid-template-columns: repeat(2, 1fr);
-        padding: 0 10px;
-    }
+/* ============================================================
+   FASHION UP — media.css
+   Responsive breakpoints (mobile-first approach)
+   Breakpoints: 1024px | 768px | 480px
+   ============================================================ */
 
-    #collection .container {
-        grid-template-columns: 1fr;
-    }
-    
-    #collection .left img {
-        height: 350px;
-    }
+/* ── 1024px — Tablet Landscape ─────────────────────────────── */
+@media (max-width: 1024px) {
 
-    .card-main {
-        grid-template-columns: repeat(2, 1fr);
-    }
+  /* Nav: compress gaps */
+  .navbar-menu { gap: 1.5rem; }
 
-    /* ยุบคอลัมน์ฟุตเตอร์ลงเหลือ 2 แถวบนแท็บเล็ต */
-    #footer .container {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 30px;
-    }
+  .search-wrapper input { width: 120px; }
+  .search-wrapper input:focus { width: 160px; }
+
+  /* Slider headline */
+  .slider-headline { font-size: clamp(2.4rem, 5.5vw, 4rem); }
+
+  /* Product & blog grids: 4 → 2 columns */
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+
+  /* Collection: keep 2-col but balance widths */
+  .collection-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .collection-tile--tall img { height: 460px; }
+  .collection-stack .collection-tile img { height: 215px; }
+
+  /* Blog: 3 → 2 columns */
+  .blog-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+
+  /* Footer: 3 → 2-column layout */
+  #footer .container {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 50px;
+  }
+
+  .footer-about {
+    grid-column: 1 / -1; /* full width on its own row */
+  }
+
+  /* Product detail: side-by-side → stacked */
+  #product-detail .container {
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .product-gallery { width: 100%; }
+
+  .product-gallery__main {
+    height: 460px;
+  }
+
+  .product-gallery__thumbs img { height: 88px; }
+
+  .product-info { width: 100%; }
 }
 
-/* สำหรับหน้าจอมือถือทั่วไป (ขนาดต่ำกว่า 768px) */
+/* ── 768px — Tablet Portrait / Large Mobile ─────────────────── */
 @media (max-width: 768px) {
 
-    .mobile-navbar-icon {
-      display: flex;
-      gap: 20px;
-      list-style: none;
-    }
+  /* ---- Navigation ---- */
+  #nav { height: 60px; }
+  #slider { margin-top: 60px; }
 
-    .navbar-brand {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        width: 100%;
-    }
+  /* Hide desktop nav elements */
+  .navbar-menu,
+  .navbar-icons { display: none; }
 
-    #nav .container {
-        position: relative;
-        display: flex;
-        flex-wrap: wrap;
-    }
+  /* Show mobile icons + hamburger */
+  .mobile-nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
 
-    #little-icon {
-        display: block;
-        font-size: 24px;
-        cursor: pointer;
-    }
+  .mobile-nav-icons a {
+    font-size: 1rem;
+    color: var(--clr-ink);
+    transition: color var(--duration) var(--ease);
+  }
 
-    .navbar-icon {
-        display: none;
-    }
-
-    .navbar-menu {
-        display: none;
-        flex-direction: column;
-        width: 100%;
-        margin-top: 15px;
-        padding: 0;
-    }
-
-    .navbar-menu.active {
-        display: flex;
-    }
-
-    .navbar-menu li {
-        list-style: none;
-        width: 100%;
-    }
-
-    .navbar-menu li a {
-        display: block;
-        width: 100%;
-        padding: 0px 20px;
-        text-decoration: none;
-        color: white;
-        transition: 0.3s;
-        box-sizing: border-box;
-    }
-
-    .navbar-menu li a:hover {
-        background-color: red;
-    }
+  .mobile-nav-icons a:hover { color: var(--clr-accent); 
 }
 
-/* สำหรับมือถือจอเล็กมาก (ขนาดต่ำกว่า 480px) */
+  /* Hamburger button */
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 36px;
+    height: 36px;
+    background: none;
+    border: none;
+    padding: 4px;
+    flex-shrink: 0;
+  }
+
+  .hamburger-bar {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background-color: var(--clr-ink);
+    border-radius: 2px;
+    transition: transform 280ms ease, opacity 280ms ease;
+  }
+
+  /* Hamburger → X animation */
+  .menu-toggle.open .hamburger-bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .menu-toggle.open .hamburger-bar:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  .menu-toggle.open .hamburger-bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* Ensure brand wrapper doesn't wrap */
+  .navbar-brand {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  /* Mobile dropdown menu */
+  .navbar-menu {
+    position: absolute;
+    top: 60px; /* nav height */
+    left: 0;
+    right: 0;
+    background-color: rgb(181, 167, 225);
+    border-top: 1px solid var(--clr-border);
+    border-bottom: 1px solid var(--clr-border);
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 360ms var(--ease), padding 280ms var(--ease);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    z-index: 999;
+  }
+
+  /* Open state — JS toggles .active class */
+  .navbar-menu.active {
+    display: flex;   /* override the desktop `display:none` */
+    max-height: 280px;
+    padding: 0.5rem 0;
+  }
+
+  .navbar-menu li { width: 100%; }
+
+  .navbar-menu a {
+    display: block;
+    padding: 0.875rem 1.5rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    border-bottom: 1px solid var(--clr-border);
+    color: var(--clr-ink);
+  }
+
+  .navbar-menu a::after { display: none; } /* no underline animation on mobile */
+
+  .navbar-menu li:last-child a { border-bottom: none; }
+
+  /* Keep nav container as single row for brand */
+  #nav .container {
+    flex-wrap: nowrap;
+    position: relative; /* needed for dropdown absolute positioning */
+    height: 100%;
+  }
+
+  /* ---- Slider ---- */
+  .slide { height: 480px; }
+
+  .slider-overlay {
+    padding: 2.5rem 2rem;
+  }
+
+  .slider-headline { font-size: clamp(2.2rem, 9vw, 3.2rem); }
+
+  .slider-sub { display: none; }
+
+  /* ---- Section typography ---- */
+  .section-header h2 { font-size: 1.75rem; }
+
+  /* ---- Product grid: stay at 2 columns ---- */
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .product-card__image-link img { height: 300px; }
+
+  /* ---- Collection: stack vertically ---- */
+  .collection-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .collection-tile--tall { grid-row: auto; }
+  .collection-tile--tall img { height: 380px; }
+  .collection-stack .collection-tile img { height: 200px; }
+
+  /* ---- Blog: 2 → 1 column ---- */
+  .blog-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  /* ---- Newsletter ---- */
+  .newsletter-form {
+    flex-direction: column;
+    border-radius: var(--radius);
+    overflow: visible;
+    border: none;
+    gap: 10px;
+  }
+
+  .newsletter-form input {
+    border-radius: var(--radius);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 0.875rem 1rem;
+  }
+
+  .newsletter-form button {
+    border-radius: var(--radius);
+    width: 100%;
+  }
+
+  /* ---- Footer ---- */
+  #footer .container {
+    height: 80vh;
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .footer-about { grid-column: auto; }
+
+  /* ---- Product detail ---- */
+  #product-detail {
+    padding: calc(60px + 40px) 0 3rem;
+  }
+
+  .product-gallery__main { height: 380px; }
+
+  .product-gallery__thumbs img { height: 72px; }
+
+  .product-info__header {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .product-info__controls {
+    flex-wrap: wrap;
+  }
+
+  .product-info__controls select,
+  .product-info__controls input[type="number"] {
+    flex: 1;
+    min-width: 80px;
+  }
+}
+
+/* ── 480px — Small Mobile ───────────────────────────────────── */
 @media (max-width: 480px) {
 
-   
-    #slider .container img {
-        height: 220px;
-    }
-    
-    #slider button {
-        font-size: 14px;
-        padding: 3px 10px;
-    }
-    
-    .cards {
-        grid-template-columns: 1fr;
-        max-width: 320px;
-        margin-left: auto;
-        margin-right: auto;
-    }
-    
-    .cards img {
-        height: 280px;
-    }
+  /* Container padding tighter */
+  .container { padding: 0 1rem; }
 
-  #footer {
-    min-height: 115vh;
-    
-}
+  /* ---- Slider ---- */
+  .slide { height: 320px; }
 
-#footer .container {
-   
-}
+  .slider-overlay { padding: 1.5rem 1.25rem; }
+
+  .slider-headline { font-size: clamp(1.8rem, 10vw, 2.5rem); }
+
+  .btn-primary {
+    padding: 0.75rem 1.5rem;
+    font-size: 0.7rem;
+  }
+
+  .slider-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 0.75rem;
+  }
+
+  /* ---- Section spacing ---- */
+  #new-arrivals,
+  #collection,
+  #popular-products,
+  #blog,
+  #newsletter {
+    padding: 3rem 0;
+  }
+
+  .section-header { margin-bottom: 1.75rem; }
+  .section-header h2 { font-size: 1.5rem; }
+
+  /* ---- Product grid: 2 → 1 column ---- */
+  .product-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .product-card__image-link img { height: 340px; }
+
+  /* ---- Filter tabs: wrap smaller ---- */
+  .filter-tabs { gap: 8px; }
+  .filter-tab { padding: 0.45rem 1rem; font-size: 0.65rem; }
+
+  /* ---- Collection ---- */
+  .collection-tile--tall img { height: 300px; }
+  .collection-stack .collection-tile img { height: 180px; }
+
+  .collection-tile__title { font-size: 1.25rem; }
+
+  /* ---- Blog ---- */
+  .blog-card__image-link img { height: 220px; }
+
+  /* ---- Product detail ---- */
+  #product-detail {
+    padding: calc(60px + 28px) 0 2.5rem;
+  }
+
+  .product-gallery__main { height: 300px; }
+
+  .product-gallery__thumbs img { height: 60px; }
+
+  .product-info__name {
+    font-size: 1.5rem;
+  }
+
+  .product-info__price {
+    font-size: 1.25rem;
+  }
+
+  .product-info__controls {
+    flex-direction: column;
+  }
+
+  .product-info__controls input[type="number"],
+  .product-info__controls select {
+    width: 100%;
+  }
+
+  /* ---- Footer ---- */
+  #footer { padding: 3rem 0 0; }
+  #footer .container { gap: 28px; padding-bottom: 2.5rem; }
+
+  .footer-about p { max-width: 100%; }
+
+  .social-links a { width: 32px; height: 32px; font-size: 0.8rem; }
+
+  /* ---- Back to top ---- */
+  #back-to-top { width: 38px; height: 38px; bottom: 20px; right: 16px; }
 }

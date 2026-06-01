@@ -1,171 +1,191 @@
+/* ============================================================
+   FASHION UP — index.js
+   Refactored & extended JS to match new HTML structure
+   ============================================================ */
 
-let input_search = document.getElementById('input_search');
-let icon_items = document.getElementsByClassName('icon-item');
+"use strict";
 
-input_search.onfocus = function() {
-
-    for(let item of icon_items) {
-        item.style.display = 'none';
-    }
-
-    this.style.width = '100%';
-}
-
-input_search.onblur = function() {
-
-    for(let item of icon_items) {
-        item.style.display = 'block';
-    }
-
-    this.style.width = '100%';
-}
-
- let nav = document.getElementById('nav')
+// ── Selector constants ───────────────────────────────────────
+const navbar          = document.getElementById("nav");
+const menuToggleBtn   = document.getElementById("menu-toggle");
+const navbarMenu      = document.getElementById("navbar-menu");
+const slides          = document.querySelectorAll("#slider .slide");
+const dots            = document.querySelectorAll("#slider-dots .dot");
+const nextBtn         = document.getElementById("next-btn");
+const prevBtn         = document.getElementById("prev-btn");
+const filterTabs      = document.querySelectorAll(".filter-tab");
+const filterableItems = document.querySelectorAll(".filterable-item");
+const backToTop       = document.getElementById("back-to-top");
+const galleryMain     = document.querySelector(".product-gallery__main");
+const galleryThumbs   = document.querySelectorAll(".product-gallery__thumbs img");
 
 
+// ── 1. Sticky nav — adds .scrolled class after 80px ─────────
+window.addEventListener("scroll", () => {
+  if (window.scrollY > 80) {
+    navbar.classList.add("scrolled");
+  } else {
+    navbar.classList.remove("scrolled");
+  }
 
-window.onscroll = function () {
-    if(window.pageYOffset > 400) {
-        nav.classList.add('bg')
-    }
-    else {
-        nav.classList.remove('bg')
-    }
-}
-
-let little_icon = document.getElementById('little-icon');
-let navbar_menu = document.getElementById('navbar-menu');
-
-little_icon.onclick = function() {
-    navbar_menu.classList.toggle('active');
-
-    if (navbar_menu.classList.contains('active')) {
-        this.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+  // Back-to-top visibility
+  if (backToTop) {
+    if (window.scrollY > 400) {
+      backToTop.classList.add("visible");
     } else {
-        this.innerHTML = '<i class="fa-solid fa-bars"></i>';
+      backToTop.classList.remove("visible");
     }
-}
+  }
+}, { passive: true });
 
-// Slider js
 
-let next_btn = document.getElementById('next-btn');
-let sliders = document.getElementsByClassName('sider')
-let prev_btn = document.getElementById('prev-btn');
-let slider_no = 1;
+// ── 2. Mobile navigation drawer ──────────────────────────────
+if (menuToggleBtn && navbarMenu) {
+  menuToggleBtn.addEventListener("click", () => {
+    const isOpen = navbarMenu.classList.toggle("active");
+    menuToggleBtn.classList.toggle("open", isOpen);
+    menuToggleBtn.setAttribute("aria-expanded", String(isOpen));
+  });
 
-next_btn.onclick = 
-function next() {
-    document.getElementById('sider' + slider_no).classList.remove('active')
+  // Close drawer when a link is tapped
+  navbarMenu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      navbarMenu.classList.remove("active");
+      menuToggleBtn.classList.remove("open");
+      menuToggleBtn.setAttribute("aria-expanded", "false");
+    });
+  });
 
-    slider_no ++ 
-    if(slider_no > sliders.length) {
-        slider_no = 1
+  // Close drawer on outside click
+  document.addEventListener("click", (e) => {
+    if (!navbar.contains(e.target)) {
+      navbarMenu.classList.remove("active");
+      menuToggleBtn.classList.remove("open");
+      menuToggleBtn.setAttribute("aria-expanded", "false");
     }
-
-    document.getElementById('sider' + slider_no).classList.add('active')
-    console.log(slider_no)
-}
-
-prev_btn.onclick = 
-function prev() {
-    document.getElementById('sider' + slider_no).classList.remove('active')
-
-    slider_no -- 
-    if(slider_no < 1) {
-        slider_no = sliders.length
-    }
-
-    document.getElementById('sider' + slider_no).classList.add('active')
+  });
 }
 
 
-// product filter js
+// ── 3. Hero slider ───────────────────────────────────────────
+let currentSlide = 0;
+let autoplayTimer = null;
 
-let all_btn = document.getElementById('all-btn');
-let cloths_btn = document.getElementById('cloths-btn');
-let shoes_btn = document.getElementById('shoes-btn');
-let watch_btn = document.getElementById('watch-btn');
+function goToSlide(index) {
+  // Wrap around
+  if (index < 0) index = slides.length - 1;
+  if (index >= slides.length) index = 0;
 
+  // Update slides
+  slides[currentSlide].classList.remove("active");
+  slides[index].classList.add("active");
 
+  // Update dots
+  if (dots.length) {
+    dots[currentSlide].classList.remove("active");
+    dots[currentSlide].setAttribute("aria-selected", "false");
+    dots[index].classList.add("active");
+    dots[index].setAttribute("aria-selected", "true");
+  }
 
-
-let cloths_card = document.getElementsByClassName('cloths');
-let shose_card = document.getElementsByClassName('shose');
-let watch_card = document.getElementsByClassName('watch');
-
-all_btn.onclick = function () {
-
-     for (let item of cloths_card) {
-        item.style.display = 'block';
-    }
-
-    for (let item of shose_card) {
-        item.style.display = 'block';
-    }
-
-    for (let item of watch_card) {
-        item.style.display = 'block';
-    }
-     
-    this.classList.add('active')
-    cloths_btn.classList.remove('active')
-    shoes_btn.classList.remove('active')
-    watch_btn.classList.remove('active')
+  currentSlide = index;
 }
 
-cloths_btn.onclick = function () {
-
-     for (let item of cloths_card) {
-        item.style.display = 'block';
-    }
-
-    for (let item of shose_card) {
-        item.style.display = 'none';
-    }
-
-    for (let item of watch_card) {
-        item.style.display = 'none';
-    }
-
-    this.classList.add('active')
-    all_btn.classList.remove('active')
-    shoes_btn.classList.remove('active')
-    watch_btn.classList.remove('active')
+function startAutoplay() {
+  stopAutoplay();
+  autoplayTimer = setInterval(() => goToSlide(currentSlide + 1), 5000);
 }
 
-shoes_btn.onclick = function () {
-    for (let item2 of cloths_card) {
-        item2.style.display = 'none'
-    }
-    for (let item2 of watch_card) {
-        item2.style.display = 'none'
-    }
-
-    for (let item2 of shose_card) {
-        item2.style.display = 'block'
-    }
-
-     this.classList.add('active')
-    all_btn.classList.remove('active')
-    cloths_btn.classList.remove('active')
-    watch_btn.classList.remove('active')
+function stopAutoplay() {
+  if (autoplayTimer) {
+    clearInterval(autoplayTimer);
+    autoplayTimer = null;
+  }
 }
 
-watch_btn.onclick = function () {
-    for (let item3 of cloths_card) {
-        item3.style.display = 'none'
+if (slides.length > 0) {
+  // Arrow buttons
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => {
+      goToSlide(currentSlide + 1);
+      startAutoplay(); // reset timer on manual interaction
+    });
+  }
 
-    }
-    for (let item3 of shose_card) {
-        item3.style.display = 'none'
-    }
+  if (prevBtn) {
+    prevBtn.addEventListener("click", () => {
+      goToSlide(currentSlide - 1);
+      startAutoplay();
+    });
+  }
 
-      for (let item3 of watch_card) {
-        item3.style.display = 'block'
-    }
+  // Dot buttons
+  dots.forEach((dot, i) => {
+    dot.addEventListener("click", () => {
+      goToSlide(i);
+      startAutoplay();
+    });
+  });
 
-     this.classList.add('active')
-    all_btn.classList.remove('active')
-    cloths_btn.classList.remove('active')
-    all_btn.classList.remove('active')
+  // Keyboard accessibility for slider
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") goToSlide(currentSlide + 1);
+    if (e.key === "ArrowLeft")  goToSlide(currentSlide - 1);
+  });
+
+  startAutoplay();
+}
+
+
+// ── 4. Product filter tabs ───────────────────────────────────
+if (filterTabs.length > 0 && filterableItems.length > 0) {
+
+  filterTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const filter = tab.dataset.filter;
+
+      // Update active tab state
+      filterTabs.forEach((t) => {
+        t.classList.remove("active");
+        t.setAttribute("aria-pressed", "false");
+      });
+      tab.classList.add("active");
+      tab.setAttribute("aria-pressed", "true");
+
+      // Show / hide cards with a fade
+      filterableItems.forEach((item) => {
+        const match = filter === "all" || item.dataset.category === filter;
+        if (match) {
+          item.classList.remove("hidden");
+        } else {
+          item.classList.add("hidden");
+        }
+      });
+    });
+  });
+}
+
+
+// ── 5. Product detail — thumbnail switcher ───────────────────
+if (galleryMain && galleryThumbs.length > 0) {
+  galleryThumbs.forEach((thumb) => {
+    thumb.addEventListener("click", () => {
+      // Swap main image src & alt
+      galleryMain.src = thumb.src;
+      galleryMain.alt = thumb.alt;
+
+      // Update active thumb style
+      galleryThumbs.forEach((t) => t.classList.remove("active"));
+      thumb.classList.add("active");
+    });
+  });
+}
+
+
+// ── 6. Smooth back-to-top ────────────────────────────────────
+if (backToTop) {
+  backToTop.addEventListener("click", (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
 }
